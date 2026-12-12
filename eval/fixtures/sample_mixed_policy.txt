@@ -1,0 +1,8 @@
+Article 1 Cross-Border Transfers / نقل البيانات عبر الحدود
+Personal data may be transferred outside the Kingdom only after a transfer impact assessment and prior written approval. يجب إجراء تقييم أثر النقل قبل أي نقل للبيانات الشخصية خارج المملكة.
+
+Article 2 Breach Response / الاستجابة للاختراق
+The incident response team must notify the regulator within 72 hours of confirming a personal data breach. ويجب على فريق الاستجابة إبلاغ الجهة التنظيمية خلال ٧٢ ساعة من تأكيد الاختراق.
+
+Article 3 Training / التدريب
+All employees must complete privacy awareness training every 12 months. يجب على جميع الموظفين إكمال تدريب التوعية بالخصوصية كل ١٢ شهراً.

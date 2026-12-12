@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4efe4;
+  --color-paper-deep: #e9e0cd;
+  --color-ink: #18231f;
+  --color-ink-soft: #55645c;
+  --color-teal: #0f766e;
+  --color-teal-deep: #0a504a;
+  --color-amber: #a85a12;
+  --color-rust: #9c382b;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgb(255 255 255 / 0.75), transparent 34rem),
+      radial-gradient(circle at 88% 86%, rgb(15 118 110 / 0.06), transparent 38rem),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 47px,
+        rgb(24 35 31 / 0.024) 47px,
+        rgb(24 35 31 / 0.024) 48px
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-teal/20 text-teal-deep;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(24 35 31 / 0.2) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgb(24 35 31 / 0.18);
+    border-radius: 999px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .paper-panel {
+    @apply rounded-[1.35rem] border border-ink/10 bg-white/55;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.75) inset,
+      0 18px 50px -36px rgb(24 35 31 / 0.55);
+    backdrop-filter: blur(10px);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.63rem] font-semibold uppercase tracking-[0.22em] text-ink-soft;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-ink/10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal px-5 py-2.5
+      font-sans text-sm font-semibold text-white transition
+      hover:bg-teal-deep disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15
+      bg-white/50 px-4 py-2 font-sans text-sm font-medium text-ink transition
+      hover:border-ink/30 hover:bg-white/80 disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1
+      font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em];
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-ink/15 bg-white/65 px-4 py-3
+      text-[0.95rem] text-ink placeholder:text-ink-soft/60
+      focus:border-teal/50 focus:bg-white focus:outline-none;
+  }
+
+  .doc-row {
+    @apply relative flex w-full items-start gap-3 rounded-2xl border border-transparent
+      px-3 py-3 text-left transition hover:border-ink/10 hover:bg-white/60;
+  }
+
+  .doc-row-active {
+    @apply border-teal/25 bg-white/75;
+  }
+
+  .citation-box {
+    @apply pointer-events-none absolute rounded-[3px] border-2 border-amber/80 bg-amber/15;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35) inset;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .citation-box-active {
+    @apply border-teal bg-teal/20;
+    box-shadow:
+      0 0 0 2px rgb(255 255 255 / 0.75),
+      0 0 24px rgb(15 118 110 / 0.35);
+  }
+
+  .fade-up {
+    animation: fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

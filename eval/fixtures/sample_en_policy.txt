@@ -1,0 +1,14 @@
+Article 1 Data Protection
+All customer data must be encrypted at rest using AES-256. Personal data must not be transferred outside the region without prior written consent from the data protection officer.
+
+Article 2 Breach Notification
+The controller must notify the supervisory authority within 72 hours of becoming aware of a personal data breach. Affected data subjects must be informed without undue delay when the breach is likely to result in a high risk to their rights.
+
+Article 3 Data Retention
+Personal data shall be deleted after 24 months unless a legal obligation requires a longer retention period. Backup copies must be purged on the same schedule.
+
+Article 4 Access Control
+Access to personal data is limited to authorised employees. Multi-factor authentication is mandatory for all administrative accounts, and access reviews must be conducted quarterly.
+
+Article 5 Vendor Management
+Processors and vendors must sign a data processing agreement before receiving personal data. The security team shall audit high-risk vendors annually.
