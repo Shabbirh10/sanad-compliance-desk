@@ -71,6 +71,23 @@ make build       # production frontend build
 make docker-up   # Docker Compose stack
 ```
 
+## Evaluation benchmark
+
+The offline evaluation suite scored **10 bilingual cases** (8 answerable and 2
+unanswerable) covering English, Arabic, and mixed-language policy questions.
+On an Apple M4 with Python 3.12.3, it completed in **0.26 s**. All 10 cases had
+correct review status, citation support, and language; answerable-case retrieval
+hit rate was **100%**, context recall **93.8%**, and answer correctness **72.5%**.
+Both unanswerable cases were correctly marked as insufficient evidence.
+
+Per-question local evaluation latency was **6.5 ms median** and **12 ms p95**
+(10 cases; timings are rounded to milliseconds). This is a small local harness
+measurement using SQLite, deterministic hashing embeddings, a heuristic
+reranker, and an extractive fake LLM. It measures the offline pipeline, not
+production model/API latency or concurrent throughput. See
+[`eval/RESULTS.md`](eval/RESULTS.md) for the full metric summary and rerun
+command.
+
 ## Demo data
 
 The repository includes a fictional policy suite for **Nour Financial Group /
