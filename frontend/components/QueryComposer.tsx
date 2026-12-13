@@ -11,7 +11,8 @@ const EXAMPLES = [
   },
   {
     label: "Breach window",
-    query: "Within what time must a personal data breach be notified to the supervisory authority?",
+    query:
+      "Within what time must NFG notify the competent supervisory authority of a notifiable personal data breach?",
   },
   {
     label: "مدة الاحتفاظ",
@@ -65,6 +66,7 @@ export function QueryComposer({
       <div className="relative mt-4">
         <Search className="pointer-events-none absolute start-4 top-4 h-4 w-4 text-ink-soft/60" />
         <textarea
+          aria-label="Compliance question"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={(event) => {
@@ -97,7 +99,7 @@ export function QueryComposer({
       </div>
 
       {error ? (
-        <p className="mt-3 rounded-xl border border-rust/25 bg-rust/10 px-3 py-2 text-xs leading-relaxed text-rust">
+        <p role="alert" className="mt-3 rounded-xl border border-rust/25 bg-rust/10 px-3 py-2 text-xs leading-relaxed text-rust">
           {error}
         </p>
       ) : null}
@@ -128,7 +130,7 @@ export function QueryComposer({
             </label>
           ) : (
             <span className="text-[0.7rem] text-ink-soft">
-              A new LangGraph thread starts with each review.
+              Each review starts a new thread.
             </span>
           )}
         </div>

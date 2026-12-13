@@ -135,6 +135,10 @@ export function sourceFileUrl(docId: string): string {
   return url(`/documents/${encodeURIComponent(docId)}/file`);
 }
 
+export function documentPreviewUrl(docId: string): string {
+  return url(`/documents/${encodeURIComponent(docId)}/preview`);
+}
+
 export function apiBaseUrl(): string {
   return API_BASE;
 }

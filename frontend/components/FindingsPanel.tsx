@@ -39,7 +39,7 @@ function FindingIcon({ finding }: { finding: Finding }) {
 
 function LoadingPanel() {
   return (
-    <section className="paper-panel p-6">
+    <section className="paper-panel p-6" role="status" aria-live="polite" aria-busy="true">
       <div className="flex items-center gap-3">
         <Loader2 className="h-5 w-5 animate-spin text-teal" />
         <div>
@@ -89,7 +89,7 @@ function IntroPanel() {
           Every claim gets a receipt.
         </h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-soft">
-          The agent plans checks in Arabic or English, retrieves with hybrid search, then
+          Sanad plans checks in Arabic or English, retrieves with hybrid search, then
           validates each quotation against the exact chunk it cites. Unsupported assertions are
           downgraded to <span className="font-medium text-ink">unclear</span> — never dressed up
           as fact.

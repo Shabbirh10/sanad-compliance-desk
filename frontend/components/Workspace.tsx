@@ -66,6 +66,7 @@ export function Workspace() {
   const [pageLoading, setPageLoading] = useState(false);
   const [pageError, setPageError] = useState<string | null>(null);
   const evaluateAbort = useRef<AbortController | null>(null);
+  const sourcePreviewRef = useRef<HTMLDivElement | null>(null);
 
   const loadDocuments = useCallback(async (signal?: AbortSignal) => {
     setLoadingDocs(true);
@@ -148,6 +149,12 @@ export function Workspace() {
   const previewFromRail = (document: DocumentSummary) => {
     setPreviewDocId(document.id);
     setPreviewPage(1);
+    requestAnimationFrame(() => {
+      sourcePreviewRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      });
+    });
   };
 
   const handleUpload = async (file: File) => {
@@ -309,7 +316,7 @@ export function Workspace() {
           </div>
         ) : null}
 
-        <div className="grid items-start gap-4 xl:grid-cols-[286px_minmax(0,1.04fr)_minmax(0,0.96fr)]">
+        <div className="grid items-stretch gap-4 xl:grid-cols-[286px_minmax(0,1.04fr)_minmax(0,0.96fr)]">
           <DocumentRail
             documents={documents}
             selectedIds={selectedIds}
@@ -318,6 +325,8 @@ export function Workspace() {
             uploadError={uploadError}
             uploadNote={uploadNote}
             onToggle={toggleDocument}
+            onSelectAll={() => setSelectedIds(new Set(documents.map((document) => document.id)))}
+            onClearSelection={() => setSelectedIds(new Set())}
             onPreview={previewFromRail}
             onRefresh={handleRefresh}
             onUpload={handleUpload}
@@ -345,24 +354,26 @@ export function Workspace() {
             />
           </div>
 
-          <PagePreview
-            document={previewDocument}
-            page={previewPage}
-            pageData={pageData}
-            loading={pageLoading}
-            error={pageError}
-            citations={result?.citations ?? []}
-            activeCitationKey={activeKey}
-            activeCitation={activeCitation}
-            onCitation={selectCitation}
-            onPageChange={(next) =>
-              setPreviewPage(Math.max(1, Math.min(previewDocument?.page_count || 1, next)))
-            }
-          />
+          <div ref={sourcePreviewRef} className="scroll-mt-20">
+            <PagePreview
+              document={previewDocument}
+              page={previewPage}
+              pageData={pageData}
+              loading={pageLoading}
+              error={pageError}
+              citations={result?.citations ?? []}
+              activeCitationKey={activeKey}
+              activeCitation={activeCitation}
+              onCitation={selectCitation}
+              onPageChange={(next) =>
+                setPreviewPage(Math.max(1, Math.min(previewDocument?.page_count || 1, next)))
+              }
+            />
+          </div>
         </div>
 
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-4 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-ink-soft/70">
-          <span>hybrid retrieval · rrf · cross-encoder · langgraph checkpoints</span>
+          <span>hybrid retrieval · rrf · cross-encoder · review checkpoints</span>
           <span>no citation without a verified quote</span>
         </footer>
       </main>

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import unicodedata
 from pathlib import Path
 from statistics import median
 from typing import Any
@@ -11,6 +12,15 @@ from app.parsing.base import Block, ParsedDocument, ParsedPage, ParseError
 from app.parsing.ocr import ocr_image
 
 logger = logging.getLogger(__name__)
+
+
+def _display_text(text: str) -> str:
+    """Fold PDF presentation forms to standard Unicode for clean display.
+
+    Arabic PDFs often embed contextual glyphs (U+FE70..U+FEFF). NFKC keeps the
+    meaning and reading order while making quotes copyable and searchable.
+    """
+    return unicodedata.normalize("NFKC", text)
 
 
 def _table_bboxes(page: Any) -> list[tuple[list[float], list[list[str]]]]:
@@ -27,7 +37,9 @@ def _table_bboxes(page: Any) -> list[tuple[list[float], list[list[str]]]]:
             continue
         cleaned: list[list[str]] = []
         for row in rows:
-            cleaned_row = [str(cell).strip() if cell is not None else "" for cell in row]
+            cleaned_row = [
+                _display_text(str(cell)).strip() if cell is not None else "" for cell in row
+            ]
             if any(cleaned_row):
                 cleaned.append(cleaned_row)
         if cleaned:
@@ -60,7 +72,7 @@ def _page_blocks(page: Any) -> tuple[list[Block], list[tuple[list[float], list[l
                     block_sizes.append(float(span.get("size", 0)))
                     bold_flags.append(bool(int(span.get("flags", 0)) & 16) or "bold" in str(span.get("font", "")).lower())
             if span_texts:
-                lines.append("".join(span_texts).strip())
+                lines.append(_display_text("".join(span_texts)).strip())
         text = "\n".join(line for line in lines if line).strip()
         if not text:
             continue
@@ -160,7 +172,7 @@ def parse_pdf(
                     ocr_text, engine_used = result
                     page_obj.blocks = [
                         Block(
-                            text=ocr_text,
+                            text=_display_text(ocr_text),
                             page=index + 1,
                             bbox=[0.0, 0.0, float(page.rect.width), float(page.rect.height)],
                             kind="paragraph",

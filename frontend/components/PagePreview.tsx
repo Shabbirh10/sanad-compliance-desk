@@ -10,7 +10,7 @@ import {
   ScanLine,
 } from "lucide-react";
 
-import { pageImageUrl, sourceFileUrl } from "@/lib/api";
+import { documentPreviewUrl, pageImageUrl, sourceFileUrl } from "@/lib/api";
 import {
   citationKey,
   cx,
@@ -34,7 +34,7 @@ interface PagePreviewProps {
 
 function EmptyCanvas() {
   return (
-    <div className="paper-panel flex min-h-[420px] flex-col items-center justify-center p-8 text-center xl:sticky xl:top-6">
+    <div className="paper-panel flex min-h-[420px] flex-col items-center justify-center p-8 text-center xl:sticky xl:top-6 xl:h-full">
       <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-ink/20 text-ink-soft/60">
         <FileSearch className="h-6 w-6" />
       </div>
@@ -74,6 +74,7 @@ export function PagePreview({
   const isPdf =
     document.content_type === "application/pdf" ||
     document.filename.toLowerCase().endsWith(".pdf");
+  const isDocx = document.filename.toLowerCase().endsWith(".docx");
   const width = pageData?.width && pageData.width > 0 ? pageData.width : 612;
   const height = pageData?.height && pageData.height > 0 ? pageData.height : 792;
   const pageCount = Math.max(document.page_count, 1);
@@ -139,6 +140,13 @@ export function PagePreview({
           <div className="flex min-h-[300px] items-center justify-center rounded-xl border border-rust/20 bg-rust/5 px-6 text-center">
             <p className="text-sm leading-relaxed text-rust">{error}</p>
           </div>
+        ) : isDocx ? (
+          <iframe
+            key={document.id}
+            src={documentPreviewUrl(document.id)}
+            title={`Document preview: ${document.filename}`}
+            className="h-[calc(100vh-15rem)] min-h-[520px] w-full rounded-xl border border-ink/10 bg-white"
+          />
         ) : showFallback ? (
           <div className="rounded-xl border border-ink/10 bg-white/55 p-4">
             <div className="flex items-center gap-2 border-b border-ink/10 pb-2">

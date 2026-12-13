@@ -3,17 +3,18 @@ PIP ?= .venv/bin/pip
 PYTEST ?= .venv/bin/pytest
 NPM ?= npm
 
-.PHONY: help setup test eval eval-ragas pdf seed backend frontend build docker-up docker-down clean
+.PHONY: help setup test eval eval-ragas samples seed seed-reset backend frontend build docker-up docker-down clean
 
 help:
-	@echo "Sanad bilingual compliance agent"
+	@echo "Sanad bilingual compliance review"
 	@echo ""
 	@echo "  make setup       Create .venv and install dev dependencies"
 	@echo "  make test        Run the pytest suite"
 	@echo "  make eval        Run offline RAGAS-proxy evaluation (strict)"
 	@echo "  make eval-ragas  Run official RAGAS metrics (needs .[eval] + API key)"
-	@echo "  make pdf         Render the bilingual demo PDF"
-	@echo "  make seed        Ingest fixtures and run smoke queries"
+	@echo "  make samples     Regenerate the fictional demo corpus"
+	@echo "  make seed        Ingest the demo corpus and run example reviews"
+	@echo "  make seed-reset  Reset local documents, re-ingest, and run examples"
 	@echo "  make backend     Run FastAPI with reload on :8000"
 	@echo "  make frontend    Run the Next.js dev server on :3000"
 	@echo "  make build       Production frontend build"
@@ -35,11 +36,14 @@ eval:
 eval-ragas:
 	PYTHONPATH=backend $(PYTHON) eval/run_ragas.py --mode ragas --strict
 
-pdf:
-	$(PYTHON) scripts/make_sample_pdf.py
+samples:
+	PYTHONPATH=backend $(PYTHON) scripts/make_demo_corpus.py
 
 seed:
 	PYTHONPATH=backend $(PYTHON) scripts/seed_demo.py
+
+seed-reset:
+	PYTHONPATH=backend $(PYTHON) scripts/seed_demo.py --reset
 
 backend:
 	PYTHONPATH=backend .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000

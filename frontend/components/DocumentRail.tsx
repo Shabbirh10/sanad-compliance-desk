@@ -7,6 +7,7 @@ import {
   FileText,
   Loader2,
   RefreshCw,
+  Search,
   Upload,
   X,
 } from "lucide-react";
@@ -22,6 +23,8 @@ interface DocumentRailProps {
   uploadError: string | null;
   uploadNote: string | null;
   onToggle: (id: string) => void;
+  onSelectAll: () => void;
+  onClearSelection: () => void;
   onPreview: (document: DocumentSummary) => void;
   onRefresh: () => void;
   onUpload: (file: File) => void;
@@ -36,6 +39,8 @@ export function DocumentRail({
   uploadError,
   uploadNote,
   onToggle,
+  onSelectAll,
+  onClearSelection,
   onPreview,
   onRefresh,
   onUpload,
@@ -43,7 +48,13 @@ export function DocumentRail({
 }: DocumentRailProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [filter, setFilter] = useState("");
   const totalChunks = documents.reduce((sum, document) => sum + document.chunk_count, 0);
+  const allDocumentsSelected =
+    documents.length > 0 && documents.every((document) => selectedIds.has(document.id));
+  const visibleDocuments = documents.filter((document) =>
+    document.filename.toLocaleLowerCase().includes(filter.trim().toLocaleLowerCase()),
+  );
 
   const chooseFile = (file: File | undefined) => {
     if (file) onUpload(file);
@@ -72,8 +83,47 @@ export function DocumentRail({
           </span>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-ink-soft">
-          Nothing selected searches the whole corpus.
+          {selectedIds.size === 0
+            ? "Searching all documents. Select policies to narrow the review."
+            : `Reviewing ${selectedIds.size} selected ${selectedIds.size === 1 ? "document" : "documents"}.`}
         </p>
+        {documents.length > 0 ? (
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-ink-soft">
+              Document scope
+            </span>
+            {allDocumentsSelected ? (
+              <button
+                type="button"
+                onClick={onClearSelection}
+                className="text-xs font-medium text-teal-deep hover:underline"
+              >
+                Search all
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onSelectAll}
+                className="text-xs font-medium text-teal-deep hover:underline"
+              >
+                Select all
+              </button>
+            )}
+          </div>
+        ) : null}
+        {documents.length > 0 ? (
+          <label className="relative mt-3 block">
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-soft/60" />
+            <input
+              type="search"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+              placeholder="Find a document"
+              aria-label="Find a document in the evidence corpus"
+              className="w-full rounded-xl border border-ink/12 bg-white/55 py-2 ps-9 pe-3 text-xs text-ink placeholder:text-ink-soft/55 focus:border-teal/45 focus:bg-white focus:outline-none"
+            />
+          </label>
+        ) : null}
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
@@ -97,8 +147,8 @@ export function DocumentRail({
             </p>
           </div>
         ) : (
-          <ul className="space-y-1">
-            {documents.map((document) => {
+          visibleDocuments.length ? <ul className="space-y-1">
+            {visibleDocuments.map((document) => {
               const selected = selectedIds.has(document.id);
               return (
                 <li key={document.id}>
@@ -131,16 +181,23 @@ export function DocumentRail({
                     <button
                       type="button"
                       onClick={() => onPreview(document)}
-                      className="rounded-full p-1.5 text-ink-soft/60 transition hover:bg-ink/5 hover:text-teal"
-                      aria-label={`Preview ${document.filename}`}
+                      className="flex shrink-0 items-center gap-1 rounded-full px-2 py-1.5 text-[0.68rem] font-medium text-ink-soft/70 transition hover:bg-ink/5 hover:text-teal"
+                      aria-label={`View ${document.filename}`}
+                      title={`View ${document.filename}`}
                     >
                       <Eye className="h-3.5 w-3.5" />
+                      <span>View</span>
                     </button>
                   </div>
                 </li>
               );
             })}
-          </ul>
+          </ul> : (
+            <div className="px-3 py-8 text-center">
+              <p className="text-sm font-medium text-ink">No matching documents</p>
+              <p className="mt-1 text-xs text-ink-soft">Try another filename.</p>
+            </div>
+          )
         )}
       </div>
 

@@ -40,8 +40,7 @@ python3.12 -m venv .venv
 # Frontend
 cd frontend && npm install && cd ..
 
-# Sample data
-.venv/bin/python scripts/make_sample_pdf.py
+# Demo data (fictional Nour Financial Group corpus)
 PYTHONPATH=backend .venv/bin/python scripts/seed_demo.py
 
 # Run the API
@@ -61,15 +60,33 @@ Open **http://localhost:3000**. API documentation is at **http://localhost:8000/
 
 ```bash
 make setup       # install backend and frontend dependencies
-make pdf         # generate the sample bilingual PDF
-make seed        # load sample documents and run demo queries
+make seed        # load the demo corpus and run example reviews
+make seed-reset  # reset local documents, re-ingest, and run examples
 make backend     # run the API on :8000
 make frontend    # run the UI on :3000
 make test        # backend tests
 make eval        # offline evaluation with strict thresholds
+make samples     # regenerate the fictional demo corpus
 make build       # production frontend build
 make docker-up   # Docker Compose stack
 ```
+
+## Demo data
+
+The repository includes a fictional policy suite for **Nour Financial Group /
+مجموعة نور المالية** under [`samples/corpus`](samples/corpus). It contains an
+English policy PDF, an Arabic policy PDF, a mixed-language incident-response
+PDF, a Markdown retention schedule, a vendor-assessment DOCX, and an Arabic
+employee privacy notice.
+
+`make seed` ingests the corpus and runs example reviews in English, Arabic, and
+mixed language, including a question the documents cannot answer. The seeder
+prints the cited document and page for each result. See
+[`samples/README.md`](samples/README.md) for the document list, demo questions,
+and a suggested walkthrough.
+
+All names, systems, email addresses, and figures in the corpus are synthetic.
+Replace the documents and contact details before using Sanad with real data.
 
 ## Docker
 
@@ -152,7 +169,8 @@ See `.env.example` for the full configuration surface.
 backend/       FastAPI service, ingestion, retrieval, review workflow
 frontend/      Next.js review desk
 eval/          bilingual evaluation dataset and harness
-scripts/       sample PDF generator and demo seeder
+scripts/       demo corpus generator and seeder
+samples/       fictional policy suite used by the demo
 deploy/        nginx, EC2, and Azure deployment assets
 initdb/        PostgreSQL extension bootstrap
 ```
