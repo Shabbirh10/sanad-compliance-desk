@@ -8,7 +8,6 @@ version = "1.0.0"
 description = "Bilingual Arabic/English document ingestion, hybrid retrieval, and LangGraph compliance verification."
 readme = "README.md"
 requires-python = ">=3.12"
-license = "MIT"
 authors = [{ name = "Sanad Engineering" }]
 dependencies = [
   "fastapi>=0.115",
