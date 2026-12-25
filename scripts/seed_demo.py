@@ -216,7 +216,7 @@ def reset_direct(runtime: Any) -> int:
 # --------------------------------------------------------------------------- #
 # Direct (in-process) mode
 # --------------------------------------------------------------------------- #
-def run_direct(corpus: Path, reset: bool) -> int:
+def run_direct(corpus: Path, reset: bool, skip_queries: bool = False) -> int:
     from app.config import get_settings
     from app.runtime import Runtime
 
@@ -248,6 +248,10 @@ def run_direct(corpus: Path, reset: bool) -> int:
                 f"chunks={document['chunk_count']:<3}{suffix}"
             )
 
+        if skip_queries:
+            print("\nSeed complete (skipped demo queries).")
+            return 0
+
         print("\nDemo queries:")
         for demo in DEMO_QUERIES:
             scope = [doc_ids[name] for name in demo.documents if name in doc_ids] or None
@@ -266,7 +270,7 @@ def run_direct(corpus: Path, reset: bool) -> int:
 # API mode
 # --------------------------------------------------------------------------- #
 def run_api(
-    base_url: str, corpus: Path, api_key: str | None, reset: bool
+    base_url: str, corpus: Path, api_key: str | None, reset: bool, skip_queries: bool = False
 ) -> int:
     import httpx
 
@@ -308,6 +312,10 @@ def run_api(
                 f"chunks={document['chunk_count']:<3}{suffix}"
             )
 
+        if skip_queries:
+            print("\nSeed complete (skipped demo queries).")
+            return 0
+
         print("\nDemo queries:")
         all_ok = True
         for demo in DEMO_QUERIES:
@@ -339,6 +347,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Delete previously ingested documents before seeding (direct mode).",
     )
     parser.add_argument(
+        "--skip-queries",
+        action="store_true",
+        help="Only ingest the corpus and skip running demo evaluation queries.",
+    )
+    parser.add_argument(
         "--api", action="store_true", help="Use the HTTP API instead of the in-process runtime."
     )
     parser.add_argument("--base-url", default=DEFAULT_API)
@@ -347,8 +360,8 @@ def main(argv: list[str] | None = None) -> int:
     corpus = args.corpus.resolve()
     corpus_files(corpus)  # fail fast with a clear message
     if args.api:
-        return run_api(args.base_url, corpus, args.api_key, args.reset)
-    return run_direct(corpus, args.reset)
+        return run_api(args.base_url, corpus, args.api_key, args.reset, args.skip_queries)
+    return run_direct(corpus, args.reset, args.skip_queries)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,58 @@
+services:
+  - type: web
+    name: sanad-backend
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerCommand: >
+      sh -c "python scripts/seed_demo.py --reset --skip-queries &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: API_PREFIX
+        value: /api/v1
+      - key: DATA_DIR
+        value: /data
+      - key: VECTOR_BACKEND
+        value: postgres
+      - key: CHECKPOINT_BACKEND
+        value: postgres
+      - key: PARSER
+        value: pymupdf
+      - key: OCR_ENABLED
+        value: "true"
+      - key: OCR_ENGINE
+        value: tesseract
+      - key: PREVIEW_DPI
+        value: "144"
+      - key: EMBEDDING_PROVIDER
+        value: auto
+      - key: RERANKER_PROVIDER
+        value: auto
+      - key: LLM_PROVIDER
+        # Use gemini (with a free Gemini API key) or fake (no key needed)
+        value: gemini
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      - key: LLM_API_KEY
+        sync: false
+      - key: LANGFUSE_ENABLED
+        value: "false"
+      - key: DATABASE_URL
+        # Neon Postgres (psycopg format): postgresql+psycopg://<user>:<pass>@<host>/<db>?sslmode=require
+        sync: false
+      - key: CHECKPOINT_DB_URL
+        # Neon Postgres (standard format): postgresql://<user>:<pass>@<host>/<db>?sslmode=require
+        sync: false
+      - key: CORS_ORIGINS
+        # Your deployed Vercel frontend URL (comma-separated if multiple)
+        sync: false

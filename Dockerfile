@@ -30,6 +30,7 @@ RUN python -m pip install --upgrade pip \
 
 COPY eval ./eval
 COPY scripts ./scripts
+COPY samples/corpus ./samples/corpus
 
 RUN groupadd --gid 10001 sanad \
     && useradd --uid 10001 --gid sanad --create-home sanad \
