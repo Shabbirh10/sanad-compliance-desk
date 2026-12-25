@@ -192,6 +192,3 @@ deploy/        nginx, EC2, and Azure deployment assets
 initdb/        PostgreSQL extension bootstrap
 ```
 
-## License
-
-MIT
