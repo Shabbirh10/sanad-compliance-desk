@@ -1,5 +1,7 @@
 # Sanad
 
+**Live Demo:** [sanad-compliance-desk.vercel.app](https://sanad-compliance-desk.vercel.app) · **API:** [sanad-backend-0y1a.onrender.com/health](https://sanad-backend-0y1a.onrender.com/health) *(free tier — first request after idle may take ~50s to wake)*
+
 Arabic and English compliance review for policy documents. Ask a compliance question and get findings that quote the exact clause they came from, with the document, page and highlighted passage. If the documents don't support an answer, it says so instead of making one up.
 
 ![Sanad review workspace](docs/screenshots/workspace-desktop.png)
